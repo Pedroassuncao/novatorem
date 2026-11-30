@@ -20,6 +20,7 @@ from colorthief import ColorThief
 from flask import Flask, Response, render_template, request, redirect
 
 from .config import (
+    PLACEHOLDER_IMAGE,
     ColorPalette,
     compact_svg_config,
     svg_config,
@@ -115,20 +116,9 @@ def load_image_with_fallback(url: str) -> Tuple[str, ColorPalette, ColorPalette]
         except ImageProcessingError:
             pass  # Fall through to placeholder
 
-    # Try placeholder URL for random colors
-    try:
-        image_data = ImageData(svg_config.placeholder_url)
-        return (
-            svg_config.placeholder_image,
-            image_data.bar_palette,
-            image_data.song_palette,
-        )
-    except ImageProcessingError:
-        pass  # Fall through to defaults
-
     # Use defaults
     return (
-        svg_config.placeholder_image,
+        PLACEHOLDER_IMAGE,
         svg_config.default_bar_palette,
         svg_config.default_song_palette,
     )
